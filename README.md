@@ -80,6 +80,8 @@ Every commit that reaches `main` produces a release, so work on branches and mer
 
 `.distignore` is the single list of what does not ship.
 
+Plugin Check installs whatever `Requires Plugins` names with `wp plugin install`, which looks on wordpress.org. JCORE plugins aren't there, so `.wp-env.override.json` maps in `.wp/mu-plugins/jcore-plugin-sources.php`. It answers that lookup for every `jcore-*` slug with the plugin's latest GitHub release (`JCO-Digital/<slug>/releases/latest/download/<slug>.zip`), so `jcore-taika` is installed from its real release zip. That only works while the dependency's repository is public. Neither file ships. It's the override file because the action (v1.1.9) overwrites `.wp-env.json`, while wp-env always layers `.wp-env.override.json` on top and merges its `mappings`.
+
 ## License
 
 GPL-2.0-or-later. See [LICENSE](LICENSE).
