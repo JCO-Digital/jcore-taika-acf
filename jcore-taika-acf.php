@@ -3,7 +3,7 @@
  * Plugin Name:       JCORE Taika ACF
  * Plugin URI:        https://github.com/JCO-Digital/jcore-taika-acf
  * Description:       Lets Taika's AI assistants read and edit Advanced Custom Fields on posts and pages.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.9
  * Tested up to:      7.1
  * Requires PHP:      8.2
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // foonver rewrites this along with the header on every release.
-define( 'JCORE_TAIKA_ACF_VERSION', '0.2.0' );
+define( 'JCORE_TAIKA_ACF_VERSION', '0.3.0' );
 define( 'JCORE_TAIKA_ACF_FILE', __FILE__ );
 define( 'JCORE_TAIKA_ACF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'JCORE_TAIKA_ACF_URL', plugin_dir_url( __FILE__ ) );
