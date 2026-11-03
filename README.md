@@ -44,6 +44,8 @@ Writable field types: text, textarea, wysiwyg, email, url, number, range, select
 
 Writes need `expected_version` from get-fields: a hash of the post's own version and its field values. A field write bumps the post's modified time, so a stale update-post is refused too, and tags the post with the gateway's request ID like core writes do.
 
+Each ability also carries its gateway tool (`get_fields`, `update_fields`, `publish_fields`) with the description the model reads. Each release attaches `taika-tools.json`, generated in Playground with ACF active by jcore-taika's shared `taika-manifest.yml` workflow (the `manifest` job in `release.yml`), and the gateway reads its tools from there.
+
 Names and schemas are a public contract with the gateway: add fields and bump the ability's schema version, never rename or remove one.
 
 ## Scripts
