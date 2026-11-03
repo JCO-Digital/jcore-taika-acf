@@ -33,6 +33,10 @@ final class Abilities {
 	 * The module is always reported, so the gateway can tell the add-on is
 	 * installed; its abilities only while ACF is active.
 	 *
+	 * The last argument is the gateway tool (jcore-taika 0.6.0 and later;
+	 * older versions ignore it). Its description is what the gateway's
+	 * clients read, so it names tools and stays untranslated.
+	 *
 	 * @param Registrar $registrar Taika's registrar.
 	 *
 	 * @return void
@@ -53,7 +57,12 @@ final class Abilities {
 				'execute_callback'    => array( Fields::class, 'get_fields' ),
 				'permission_callback' => array( Fields::class, 'can_edit' ),
 			),
-			Registrar::READ
+			Registrar::READ,
+			1,
+			array(
+				'name'        => 'get_fields',
+				'description' => 'Returns the custom fields (ACF) of a post or page: each field with its label and type, whether it can be changed, its current value and the value_format it takes, plus a version token. Pass version as expected_version to update_fields or publish_fields.',
+			)
 		);
 
 		$module->ability(
@@ -65,7 +74,12 @@ final class Abilities {
 				'execute_callback'    => array( Fields::class, 'update_fields' ),
 				'permission_callback' => array( Fields::class, 'can_edit' ),
 			),
-			Registrar::WRITE
+			Registrar::WRITE,
+			1,
+			array(
+				'name'        => 'update_fields',
+				'description' => 'Changes custom fields on a post or page that is not live yet; only the given fields change. Live posts are refused: use publish_fields for those.',
+			)
 		);
 
 		$module->ability(
@@ -77,7 +91,12 @@ final class Abilities {
 				'execute_callback'    => array( Fields::class, 'publish_fields' ),
 				'permission_callback' => array( Fields::class, 'can_publish' ),
 			),
-			Registrar::DESTRUCTIVE
+			Registrar::DESTRUCTIVE,
+			1,
+			array(
+				'name'        => 'publish_fields',
+				'description' => 'Changes custom fields on a post or page that is already live, so visitors see the change. Confirm with the user first.',
+			)
 		);
 	}
 
